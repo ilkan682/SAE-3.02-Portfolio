@@ -56,11 +56,14 @@
         <div class="card">
             <div class="card-header">
                 <div class="card-icon">🟡</div>
-                <h3>L'écart d'horloge de 34 s</h3>
+                <h3>La version du connecteur MySQL</h3>
                 <span class="card-tag">Incident #3</span>
             </div>
-            <p><strong>problème constaté :</strong> toutes les trames étaient refusées sans message clair.</p>
-            <p>Avec Lucas, on a trouvé que mon PC et la VM avaient 34 s d'écart, alors que l'anti-rejeu accepte seulement 5 s. Le serveur et les clients affichent maintenant la cause, et une option permet de régler la fenêtre en dépannage.</p>
+            <p><strong>problème constaté :</strong> quand on a déployé le projet sur les VM pour le dernier test, la connexion à la base de données posait problème.</p>
+            <ol class="step-list">
+                <li><div><strong>Cause :</strong> la version du connecteur MySQL ne marchait pas avec le délai de connexion qu'on avait mis, écrit avec une virgule.</div></li>
+                <li><div><strong>Correction :</strong> on est passé à une version plus ancienne du connecteur, et la connexion a marché.</div></li>
+            </ol>
         </div>
 
         <div class="card">
@@ -83,12 +86,12 @@
                 <div class="card-icon">💡</div>
                 <h3>Bilan sur le projet et ce qu'on a appris</h3>
             </div>
-            <p>Ce projet m'a montré qu'un test automatique ne remplace pas un essai réel : la vraie base et les vraies VM ont montré des erreurs que les tests ne voyaient pas. Les défauts de circulation, on les a trouvés en regardant l'écran.</p>
-            <p>J'ai aussi compris qu'il faut vérifier les petites choses de configuration : une adresse d'utilisateur ou une horloge décalée peut tout bloquer.</p>
-            <p><strong>Limites :</strong> c'est une simulation avec des usagers qui obéissent, il n'y a pas de chiffrement des messages et le tram de Bel Air est abandonné faute de temps. Dans un vrai projet, les positions seraient des données personnelles (RGPD) : il faudrait limiter ce qui est gardé.</p>
+            <p>Avec cette SAÉ, on a fait une application complète : un serveur, des clients, une interface PyQt6 et une base de données sur une VM Debian. Le plus dur a été de la faire marcher sur les vraies VM, parce que plusieurs problèmes ne sont apparus qu'à ce moment-là.</p>
+            <p>J'ai compris qu'il faut vérifier les petites choses de configuration : l'adresse de l'utilisateur MariaDB ou la version d'une application peuvent poser des problèmes. Pour chaque problème, j'ai appris à chercher la cause étape par étape : d'abord le réseau, ensuite les accès, puis la configuration.</p>
+            <p>J'ai aussi appris à travailler en binôme avec Lucas : on s'est réparti les parties, on a mis les règles du projet par écrit et on s'est aidés quand l'un de nous était bloqué.</p>
+            <p><strong>Limites :</strong> c'est une simulation où les usagers obéissent toujours aux consignes. Les messages ne sont pas chiffrés (ils sont seulement signés) et le tram de Bel Air n'a pas été fait faute de temps. Dans la vraie vie, les positions des gens seraient des données personnelles (RGPD), donc il faudrait en garder le moins possible.</p>
         </div>
 
-    
 </main>
 <footer>SAÉ 3.02 · Développer une application communicante · Groupe CherryPie (Ilkan GUNEY et Lucas CARRIAT)</footer>
 </body>

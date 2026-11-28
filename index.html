@@ -38,6 +38,12 @@
                 <li>Résultat mesuré : le VP traverse en environ 7 à 8 s avec la régulation, contre 14 à 23 s sans.</li>
             </ul>
             <p>Les difficultés techniques étaient de bien modéliser la circulation et de faire marcher la base de données sur les vraies VM.</p>
+            <div class="preuve-box">
+                <div class="preuve-header">Le vrai rond-point de Bel Air</div>
+                <div class="preuve-instruction">Rond-point André Marie Talvas à Mulhouse (Bd des Nations, rue Albert Camus, rue Jean de la Bruyère), vue satellite Google Maps. C'est le carrefour qu'on a modélisé : 4 branches et 8 voies.</div>
+                <img src="rond_point_reel.png" alt="Vue satellite du rond-point de Bel Air à Mulhouse" class="preuve-image">
+            </div>
+
         </div>
 
         <div class="card">
@@ -47,7 +53,7 @@
             </div>
             <p>Ce projet a été fait en binôme avec Lucas CARRIAT (groupe CherryPie), pour environ 93 h au total (le CDC prévoyait 100 h) :</p>
             <ul>
-                <li><strong>Ilkan GUNEY (modèle, serveur, IHM &amp; BDD)</strong> — modèle des usagers, serveur (sessions, registre, heartbeat), IHM de supervision, scénarios, base MariaDB, onglet Statistiques, géométrie du carrefour et relevés hebdomadaires.</li>
+                <li><strong>Ilkan GUNEY (modèle, serveur, IHM &amp; BDD)</strong> — modèle des usagers, serveur (sessions, registre, signal de présence (heartbeat)), IHM de supervision, scénarios, base MariaDB, onglet Statistiques, géométrie du carrefour et relevés hebdomadaires.</li>
                 <li><strong>Lucas CARRIAT (réseau, doc &amp; finitions)</strong> — sockets non bloquantes avec select, positions en UDP, règles git, documentation technique, options de ligne de commande et audit de conformité.</li>
                 <li><strong>Ensemble</strong> — entretien client, QQOQCP, cahier des charges, régulation et circulation, tests manuels, essais sur VM.</li>
             </ul>
