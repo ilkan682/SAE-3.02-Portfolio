@@ -1,0 +1,55 @@
+:root{--bg:#050a07;--bg2:#0a140e;--card:#0c1a12;--line:#1b3a28;--ink:#d3ecdc;--dim:#8fb09b;--g:#39ff88;--g2:#1fd16a;--c:#4de2ff;--warn:#ffcf4a}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);background-image:linear-gradient(rgba(57,255,136,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(57,255,136,.035) 1px,transparent 1px);background-size:34px 34px;color:var(--ink);font:16px/1.7 "Segoe UI",system-ui,sans-serif}
+a{color:var(--c)}a:hover{color:var(--g)}
+code{background:#0f2a1b;color:var(--g);padding:1px 6px;border-radius:4px;border:1px solid var(--line);font:.88em "JetBrains Mono",Consolas,"Courier New",monospace}
+h1,h2,h3,.brand,.crumb,.label,.ac-code,.badge,.card-tag,.code-filename,.nav a{font-family:"JetBrains Mono",Consolas,"Courier New",monospace}
+.topbar{position:sticky;top:0;z-index:10;background:rgba(5,10,7,.94);border-bottom:1px solid var(--g);box-shadow:0 0 18px rgba(57,255,136,.18)}
+.topbar-in{max-width:1000px;margin:0 auto;padding:10px 20px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 24px}
+.brand{font-weight:700;color:var(--g)}.brand::before{content:"> ";color:var(--dim)}
+.brand small{display:block;font-weight:400;font-size:.72rem;color:var(--dim)}
+.topbar nav{display:flex;flex-wrap:wrap;gap:4px;margin-left:auto}
+.topbar nav a{color:var(--ink);text-decoration:none;padding:5px 11px;border:1px solid transparent;border-radius:6px;font-size:.85rem}
+.topbar nav a:hover{border-color:var(--line);color:var(--g)}
+.topbar nav a.active{border-color:var(--g);color:var(--g);background:rgba(57,255,136,.1)}
+main{max-width:1000px;margin:0 auto;padding:36px 20px 70px}
+.hero{margin:0 0 28px}
+.crumb{color:var(--dim);font-size:.82rem;margin:0 0 8px}
+.hero h1{font-size:2.1rem;line-height:1.25;margin:0 0 8px;color:#fff}
+.hero h1 em{color:var(--g);font-style:normal;text-shadow:0 0 14px rgba(57,255,136,.45)}
+.hero .desc{color:var(--dim);margin:0}
+.info-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin:0 0 26px}
+.info-tile{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--g);border-radius:8px;padding:12px 16px}
+.info-tile .label{font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;color:var(--dim)}
+.info-tile .value{font-weight:700;margin-top:2px;color:#fff}.value.accent{color:var(--g)}.value.green{color:var(--c)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:24px 26px;margin:0 0 24px}
+.card-header{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 14px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.card-header h3{margin:0;font-size:1.1rem;color:#fff;flex:1 1 280px}
+.card-icon{font-size:1.4rem;width:42px;height:42px;display:grid;place-items:center;background:#0f2a1b;border:1px solid var(--line);border-radius:8px}
+.card-tag{border:1px solid var(--g);color:var(--g);font-size:.72rem;padding:2px 10px;border-radius:4px}
+.card p{margin:0 0 12px;max-width:75ch}.card ul,.card ol{padding-left:22px}.card li{margin:6px 0}
+.card strong{color:#fff}
+.preuve-box{margin:18px 0;padding:14px 18px;background:var(--bg2);border:1px solid var(--line);border-left:3px solid var(--c);border-radius:8px}
+.preuve-header{font:700 .95rem "JetBrains Mono",Consolas,monospace;color:var(--c);margin-bottom:4px}
+.preuve-instruction{color:var(--dim);font-size:.93rem}
+.preuve-image{display:block;width:100%;max-height:450px;object-fit:contain;border-radius:6px;border:1px solid var(--line);margin-top:10px;background:#000}
+.code-block{margin:14px 0;border-radius:8px;overflow:hidden;border:1px solid var(--line);background:#020503}
+.code-block-header{display:flex;align-items:center;gap:6px;padding:8px 12px;background:#0a140e;border-bottom:1px solid var(--line)}
+.code-dot{width:10px;height:10px;border-radius:50%}.code-dot.red{background:#ff5f56}.code-dot.yellow{background:#ffbd2e}.code-dot.green{background:#27c93f}
+.code-filename{margin-left:8px;color:var(--dim);font-size:.78rem}
+.code-block pre{margin:0;padding:14px 16px;overflow-x:auto;color:var(--g);font:.84rem/1.55 "JetBrains Mono",Consolas,"Courier New",monospace}
+.ac-item{display:grid;grid-template-columns:140px 1fr;gap:14px;padding:14px 0;border-top:1px solid var(--line)}
+.ac-item:first-of-type{border-top:0}
+.ac-code{font-weight:700;font-size:.82rem;color:var(--g);border:1px solid var(--g);border-radius:6px;padding:5px 8px;align-self:start;text-align:center;background:rgba(57,255,136,.07)}
+.ac-content p{margin:4px 0 0;color:var(--ink)}
+.badge{display:inline-block;font-size:.68rem;font-weight:700;padding:2px 9px;border-radius:4px;margin-left:6px;vertical-align:middle}
+.badge-green{background:rgba(57,255,136,.14);color:var(--g);border:1px solid var(--g)}
+.badge-amber{background:rgba(255,207,74,.12);color:var(--warn);border:1px solid var(--warn)}
+.step-list{list-style:none;padding:0!important;counter-reset:s}
+.step-list li{counter-increment:s;display:flex;gap:14px;padding:10px 0;border-top:1px dashed var(--line)}
+.step-list li:first-child{border-top:0}
+.step-list li::before{content:counter(s);flex:none;width:28px;height:28px;border-radius:6px;border:1px solid var(--g);color:var(--g);display:grid;place-items:center;font:700 .85rem "JetBrains Mono",Consolas,monospace}
+footer{text-align:center;color:var(--dim);font-size:.82rem;padding:0 20px 30px}
+:focus-visible{outline:2px solid var(--c);outline-offset:2px}
+@media(max-width:640px){.hero h1{font-size:1.6rem}.ac-item{grid-template-columns:1fr}.card{padding:18px}.topbar nav{margin-left:0}}

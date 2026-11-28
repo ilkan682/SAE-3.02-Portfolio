@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Accueil — SAÉ 3.02 CherryPie — Ilkan GUNEY</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar"><div class="topbar-in">
+<div class="brand">Ilkan GUNEY<small>BUT Réseaux &amp; Télécoms · S3 · SAÉ 3.02 CherryPie</small></div>
+<nav aria-label="Menu"><a href="index.html" class="active">Accueil</a><a href="realisations.html">Réalisations &amp; Preuves</a><a href="competences.html">Compétences Validées</a><a href="reflexion.html">Démarche Réflexive</a><a href="english.html">English Abstract</a></nav>
+</div></header>
+<main>
+<div class="hero">
+<p class="crumb">Portfolio SAÉ 3.02 / Accueil</p>
+<h1>Bienvenue sur mon<br><em>Portfolio </em></h1>
+<p class="desc">Présentation de la SAÉ 3.02 · Semestre 3 · BUT R&amp;T</p>
+</div>
+        <div class="info-grid">
+            <div class="info-tile"><div class="label">Projet</div><div class="value accent">CherryPie</div></div>
+            <div class="info-tile"><div class="label">Langage</div><div class="value ">Python · PyQt6</div></div>
+            <div class="info-tile"><div class="label">Base de données</div><div class="value ">MariaDB · SQL</div></div>
+            <div class="info-tile"><div class="label">Infrastructure</div><div class="value green">Debian VM · VirtualBox</div></div>
+        </div>
+
+        <div class="card">
+            <div class="card-header">
+                <div class="card-icon">📌</div>
+                <h3>Contexte du Projet</h3>
+                <span class="card-tag">SAÉ 3.02</span>
+            </div>
+            <p>Pour le troisième semestre du BUT, on a développé <strong>CherryPie</strong>, la maquette d'un rond-point connecté à Bel Air (Mulhouse). Il n'y a pas de feux : tous les usagers (voitures, motos, trottinettes, piétons, véhicules prioritaires) sont des clients connectés à un serveur qui joue le rond-point.</p>
+            <p>Le serveur calcule la densité, détecte le véhicule prioritaire (VP), régule les entrées et envoie des consignes comme « dégagez la voie » ou « attendez pour traverser ».</p>
+            <ul>
+                <li>Le code est en <strong>Python</strong>, avec une architecture client/serveur (sockets TCP/UDP et <code>select</code>).</li>
+                <li>L'IHM de supervision est faite avec <strong>PyQt6</strong>, et l'historique est dans <strong>MariaDB</strong> sur une VM Debian séparée.</li>
+                <li>Résultat mesuré : le VP traverse en environ 7 à 8 s avec la régulation, contre 14 à 23 s sans.</li>
+            </ul>
+            <p>Les difficultés techniques étaient de bien modéliser la circulation et de faire marcher la base de données sur les vraies VM.</p>
+        </div>
+
+        <div class="card">
+            <div class="card-header">
+                <div class="card-icon">👥</div>
+                <h3>Équipe Projet</h3>
+            </div>
+            <p>Ce projet a été fait en binôme avec Lucas CARRIAT (groupe CherryPie), pour environ 93 h au total (le CDC prévoyait 100 h) :</p>
+            <ul>
+                <li><strong>Ilkan GUNEY (modèle, serveur, IHM &amp; BDD)</strong> — modèle des usagers, serveur (sessions, registre, heartbeat), IHM de supervision, scénarios, base MariaDB, onglet Statistiques, géométrie du carrefour et relevés hebdomadaires.</li>
+                <li><strong>Lucas CARRIAT (réseau, doc &amp; finitions)</strong> — sockets non bloquantes avec select, positions en UDP, règles git, documentation technique, options de ligne de commande et audit de conformité.</li>
+                <li><strong>Ensemble</strong> — entretien client, QQOQCP, cahier des charges, régulation et circulation, tests manuels, essais sur VM.</li>
+            </ul>
+            <p>Mon compte GitHub ne fonctionnait pas : je travaillais sur un clone local et j'envoyais mon code à Lucas qui le poussait. C'est pour ça que je n'ai pas de commits à mon nom. Mes preuves sont les comptes rendus, le code et les captures. Le tableau complet est dans <a href="Bilan_Projet.pdf">le bilan</a>.</p>
+        </div>
+
+        <div class="card">
+            <div class="card-header">
+                <div class="card-icon">🗺</div>
+                <h3>Navigation du Portfolio</h3>
+            </div>
+            <ul>
+                <li><strong>Réalisations &amp; Preuves</strong> — Détails des tâches avec captures d'écran et extraits de code.</li>
+                <li><strong>Compétences Validées</strong> — Correspondance avec le référentiel BUT 2 et le parcours Cyber (AC).</li>
+                <li><strong>Démarche Réflexive</strong> — Analyse des problèmes rencontrés et usage de l'IA (<a href="IAgraphie.pdf">IAgraphie</a>).</li>
+                <li><strong>English Abstract</strong> — Résumé technique en anglais.</li>
+            </ul>
+        </div>
+
+    
+</main>
+<footer>SAÉ 3.02 · Développer une application communicante · Groupe CherryPie (Ilkan GUNEY et Lucas CARRIAT)</footer>
+</body>
+</html>

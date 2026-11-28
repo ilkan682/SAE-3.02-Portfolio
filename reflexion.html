@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Démarche Réflexive — SAÉ 3.02 CherryPie — Ilkan GUNEY</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar"><div class="topbar-in">
+<div class="brand">Ilkan GUNEY<small>BUT Réseaux &amp; Télécoms · S3 · SAÉ 3.02 CherryPie</small></div>
+<nav aria-label="Menu"><a href="index.html">Accueil</a><a href="realisations.html">Réalisations &amp; Preuves</a><a href="competences.html">Compétences Validées</a><a href="reflexion.html" class="active">Démarche Réflexive</a><a href="english.html">English Abstract</a></nav>
+</div></header>
+<main>
+<div class="hero">
+<p class="crumb">Portfolio SAÉ 3.02 / Démarche Réflexive</p>
+<h1>Démarche <em>Réflexive</em><br>&amp; Diagnostic</h1>
+<p class="desc">Analyse critique des problèmes rencontrés et de mon usage de l'IA</p>
+</div>
+
+        <div class="card">
+            <div class="card-header">
+                <div class="card-icon">🔴</div>
+                <h3>Une erreur SQL 1064 au premier déploiement sur les VM</h3>
+                <span class="card-tag">Incident #1</span>
+            </div>
+            <p><strong>problème constaté :</strong> sur la vraie MariaDB, le script <code>schema.sql</code> échouait avec l'erreur <code>1064</code>, alors que tous les tests passaient.</p>
+            <ol class="step-list">
+                <li><div><strong>Cause :</strong> il y avait un <code>;</code> dans un commentaire du script, et le découpage du script le coupait en deux.</div></li>
+                <li><div><strong>Pourquoi les tests ne l'ont pas vu :</strong> ils utilisaient une fausse base. Un test sur une doublure ne remplace pas un essai réel.</div></li>
+                <li><div><strong>Correction :</strong> on a enlevé le <code>;</code> du commentaire et ajouté un test.</div></li>
+            </ol>
+        </div>
+
+        <div class="card">
+            <div class="card-header">
+                <div class="card-icon">🟠</div>
+                <h3>Accès refusé à MariaDB depuis la VM code</h3>
+                <span class="card-tag">Incident #2</span>
+            </div>
+            <p><strong>problème constaté :</strong> depuis la VM code, <code>mariadb -h 192.168.1.125 -u cherrypie -p</code> répondait <code>Access denied for user 'cherrypie'@'vbox-22.home'</code>.</p>
+            <p><strong>Méthodologie de dépannage :</strong></p>
+            <ol class="step-list">
+                <li><div><strong>Réseau :</strong> le <code>ping</code> vers la VM BDD fonctionnait et le message venait de MariaDB, donc le réseau et le port étaient bons.</div></li>
+                <li><div><strong>Utilisateurs :</strong> avec <code>SELECT user,host FROM mysql.user;</code> j'ai vu que l'utilisateur n'existait que pour une seule adresse (<code>192.168.1.183</code>). Sur MariaDB, un utilisateur, c'est un nom <em>et</em> une adresse.</div></li>
+                <li><div><strong>Correction :</strong> <code>ALTER USER</code> pour remettre le mot de passe, puis <code>GRANT</code> sur la base <code>cherrypie</code>. Ensuite <code>SHOW TABLES</code> a marché depuis la VM code.</div></li>
+            </ol>
+            <div class="preuve-box">
+                <div class="preuve-header">Preuve J — Correction côté VM BDD</div>
+                <div class="preuve-instruction">Terminal de la VM BDD avec la liste des utilisateurs, le <code>ALTER USER</code> et <code>SHOW DATABASES</code>.</div>
+                <img src="deux_vm.png" alt="Preuve J" class="preuve-image" style="width:100%; max-height:450px; object-fit:contain; border-radius:8px; border:1px solid #cbd5e1; margin-top:10px;">
+            </div>
+
+        </div>
+
+        <div class="card">
+            <div class="card-header">
+                <div class="card-icon">🟡</div>
+                <h3>L'écart d'horloge de 34 s</h3>
+                <span class="card-tag">Incident #3</span>
+            </div>
+            <p><strong>problème constaté :</strong> toutes les trames étaient refusées sans message clair.</p>
+            <p>Avec Lucas, on a trouvé que mon PC et la VM avaient 34 s d'écart, alors que l'anti-rejeu accepte seulement 5 s. Le serveur et les clients affichent maintenant la cause, et une option permet de régler la fenêtre en dépannage.</p>
+        </div>
+
+        <div class="card">
+            <div class="card-header">
+                <div class="card-icon">🤖</div>
+                <h3>Mon usage de l'IA</h3>
+                <span class="card-tag">IAgraphie</span>
+            </div>
+            <p>On a utilisé Claude Code dans VS Code. Le détail est dans <a href="IAgraphie.pdf">l'IAgraphie</a>.</p>
+            <ul>
+                <li><strong>Génération relue par nous :</strong> une partie du code (surtout l'IHM), les tests automatiques et la documentation.</li>
+                <li><strong>Aide :</strong> les règles du projet et ce portfolio.</li>
+                <li><strong>Sans IA :</strong> l'entretien client, le CDC, le choix du carrefour, les tests manuels, les essais sur VM et les relevés hebdomadaires.</li>
+            </ul>
+            <p>Un exemple d'erreur de l'outil : il avait compté 5 branches au rond-point au lieu de 4. On l'a vu parce qu'on connaît le vrai carrefour. Le risque est de ne pas comprendre le code rendu, donc on a relu, fait des tests manuels et préparé l'oral.</p>
+        </div>
+
+        <div class="card">
+            <div class="card-header">
+                <div class="card-icon">💡</div>
+                <h3>Bilan sur le projet et ce qu'on a appris</h3>
+            </div>
+            <p>Ce projet m'a montré qu'un test automatique ne remplace pas un essai réel : la vraie base et les vraies VM ont montré des erreurs que les tests ne voyaient pas. Les défauts de circulation, on les a trouvés en regardant l'écran.</p>
+            <p>J'ai aussi compris qu'il faut vérifier les petites choses de configuration : une adresse d'utilisateur ou une horloge décalée peut tout bloquer.</p>
+            <p><strong>Limites :</strong> c'est une simulation avec des usagers qui obéissent, il n'y a pas de chiffrement des messages et le tram de Bel Air est abandonné faute de temps. Dans un vrai projet, les positions seraient des données personnelles (RGPD) : il faudrait limiter ce qui est gardé.</p>
+        </div>
+
+    
+</main>
+<footer>SAÉ 3.02 · Développer une application communicante · Groupe CherryPie (Ilkan GUNEY et Lucas CARRIAT)</footer>
+</body>
+</html>

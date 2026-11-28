@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Réalisations & Preuves — SAÉ 3.02 CherryPie — Ilkan GUNEY</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar"><div class="topbar-in">
+<div class="brand">Ilkan GUNEY<small>BUT Réseaux &amp; Télécoms · S3 · SAÉ 3.02 CherryPie</small></div>
+<nav aria-label="Menu"><a href="index.html">Accueil</a><a href="realisations.html" class="active">Réalisations &amp; Preuves</a><a href="competences.html">Compétences Validées</a><a href="reflexion.html">Démarche Réflexive</a><a href="english.html">English Abstract</a></nav>
+</div></header>
+<main>
+<div class="hero">
+<p class="crumb">Portfolio SAÉ 3.02 / Réalisations &amp; Preuves</p>
+<h1>Mes <em>Réalisations</em><br>&amp; Preuves Techniques</h1>
+<p class="desc">Détail des tâches accomplies sur CherryPie</p>
+</div>
+
+        <div class="card">
+            <div class="card-header">
+                <div class="card-icon">🧩</div>
+                <h3>1. Modèle des usagers et IHM (Python / PyQt6)</h3>
+                <span class="card-tag">Dev app</span>
+            </div>
+            <p>À partir du cahier des charges, j'ai fait le modèle <code>Usager</code> avec 5 sous-classes (voiture, moto, trottinette, piéton, VP), les trajectoires du rond-point et l'IHM de supervision.</p>
+            <ul>
+                <li><strong>Classe mère :</strong> on ne peut pas l'instancier. Chaque sous-classe change seulement sa catégorie, sa vitesse max et les consignes qu'elle suit.</li>
+                <li><strong>Règles du client :</strong> le piéton ne suit que « attendez » et « ok passer », et le VP ne suit aucune consigne parce que c'est lui qu'on laisse passer.</li>
+                <li><strong>IHM :</strong> scène 2D du vrai rond-point, légende, onglets Scénario, Suivi et Statistiques. J'ai utilisé Claude Code sur une partie (scène, légende, panneaux), puis on a relu et testé nous-mêmes.</li>
+            </ul>
+            <div class="code-block">
+                <div class="code-block-header"><div class="code-dot red"></div><div class="code-dot yellow"></div><div class="code-dot green"></div><span class="code-filename">src/cherrypie/modele/usager.py</span></div>
+                <pre>class Pieton(Usager):
+    CATEGORIE = "pieton"
+    VITESSE_MAX = 5 * KMH
+    CONSIGNES_SUIVIES = frozenset({CodeNotification.ATTENDEZ, CodeNotification.OK_PASSER})
+    DISTANCE_SECURITE = 1.5
+
+class VehiculePrioritaire(Usager):
+    CATEGORIE = "vp"
+    VITESSE_MAX = 40 * KMH
+    CONSIGNES_SUIVIES = frozenset()
+    ECART_EN_APPROCHE = -0.8</pre>
+            </div>
+            <div class="preuve-box">
+                <div class="preuve-header">Preuve A — IHM de supervision du rond-point</div>
+                <div class="preuve-instruction">Fenêtre de supervision 2D (PyQt6) du rond-point de Bel Air.</div>
+                <img src="fenetre_1280x720.png" alt="Preuve A" class="preuve-image" style="width:100%; max-height:450px; object-fit:contain; border-radius:8px; border:1px solid #cbd5e1; margin-top:10px;">
+            </div>
+            <div class="preuve-box">
+                <div class="preuve-header">Preuve B — Passage d'un VP avec régulation</div>
+                <div class="preuve-instruction">Le VP traverse pendant que les entrées sont régulées.</div>
+                <img src="vp_avec_regulation.png" alt="Preuve B" class="preuve-image" style="width:100%; max-height:450px; object-fit:contain; border-radius:8px; border:1px solid #cbd5e1; margin-top:10px;">
+            </div>
+            <div class="preuve-box">
+                <div class="preuve-header">Preuve C — Suivi des messages</div>
+                <div class="preuve-instruction">Panneau qui montre les messages échangés entre le serveur et les clients.</div>
+                <img src="suivi.png" alt="Preuve C" class="preuve-image" style="width:100%; max-height:450px; object-fit:contain; border-radius:8px; border:1px solid #cbd5e1; margin-top:10px;">
+            </div>
+
+        </div>
+
+        <div class="card">
+            <div class="card-header">
+                <div class="card-icon">📡</div>
+                <h3>2. Sessions et heartbeat du serveur</h3>
+                <span class="card-tag">Réseau</span>
+            </div>
+            <p>Sur le serveur, j'ai fait les sessions, le registre des usagers connectés et le heartbeat. Lucas a fait les sockets non bloquantes avec <code>select</code> et l'envoi des positions en UDP.</p>
+            <ul>
+                <li><strong>Heartbeat :</strong> envoyé toutes les 2 s, un client silencieux est retiré au bout de 6 s.</li>
+                <li><strong>Registre :</strong> refuse un identifiant déjà connecté.</li>
+                <li><strong>Séparation :</strong> une session ne connaît pas la socket, donc on a pu tester ma partie sans réseau.</li>
+            </ul>
+            <div class="code-block">
+                <div class="code-block-header"><div class="code-dot red"></div><div class="code-dot yellow"></div><div class="code-dot green"></div><span class="code-filename">src/cherrypie/serveur/session.py et logique.py</span></div>
+                <pre>def est_expiree(self, maintenant: float, delai: float) -&gt; bool:
+    """Indique si aucun message n'est arrivé depuis plus de `delai` secondes."""
+    return maintenant - self.__derniere_activite &gt; delai
+
+def sessions_expirees(self, maintenant: float) -&gt; list[int]:
+    return [session.numero for session in self.__sessions.values()
+            if session.est_expiree(maintenant, self.__timeout_client)]</pre>
+            </div>
+            <p>Code : <a href="https://github.com/vRayzix/SAE3.02_Developper-une-application-communicante/blob/main/src/cherrypie/serveur/session.py">session.py</a> · <a href="https://github.com/vRayzix/SAE3.02_Developper-une-application-communicante/blob/main/docs/protocole.md">protocole.md</a></p>
+
+        </div>
+
+        <div class="card">
+            <div class="card-header">
+                <div class="card-icon">🗄️</div>
+                <h3>3. Base MariaDB sur une VM dédiée</h3>
+                <span class="card-tag">BDD</span>
+            </div>
+            <p>L'historique est enregistré dans MariaDB sur une VM Debian séparée de la VM qui lance le serveur (réseau interne). J'ai fait le schéma, <code>AccesBdd</code>, le thread d'écriture et l'onglet Statistiques.</p>
+            <ul>
+                <li><strong>3 tables :</strong> <code>passage_vp</code>, <code>releve_densite</code>, <code>evenement_connexion</code>.</li>
+                <li><strong>Thread d'écriture :</strong> le serveur continue de tourner même si la base est injoignable.</li>
+                <li><strong>Accès sécurisé :</strong> requêtes paramétrées, et utilisateur <code>cherrypie</code> limité à l'adresse de la VM code.</li>
+            </ul>
+            <div class="code-block">
+                <div class="code-block-header"><div class="code-dot red"></div><div class="code-dot yellow"></div><div class="code-dot green"></div><span class="code-filename">src/cherrypie/bdd/schema.sql</span></div>
+                <pre>CREATE TABLE IF NOT EXISTS passage_vp (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    vp VARCHAR(64) NOT NULL,
+    entree VARCHAR(64) NOT NULL,
+    sortie VARCHAR(64) NOT NULL,
+    debut DATETIME(3) NOT NULL,
+    fin DATETIME(3) NOT NULL,
+    duree DOUBLE NOT NULL,
+    regulation BOOLEAN NOT NULL,
+    densite_moyenne DOUBLE NOT NULL,
+    INDEX (debut)
+) CHARACTER SET utf8mb4;</pre>
+            </div>
+            <div class="preuve-box">
+                <div class="preuve-header">Preuve D — Les deux VM (19/11/2026)</div>
+                <div class="preuve-instruction">À gauche la VM BDD (MariaDB), à droite la VM code avec l'IHM connectée au serveur.</div>
+                <img src="deux_vm.png" alt="Preuve D" class="preuve-image" style="width:100%; max-height:450px; object-fit:contain; border-radius:8px; border:1px solid #cbd5e1; margin-top:10px;">
+            </div>
+            <div class="preuve-box">
+                <div class="preuve-header">Preuve E — Liaison réseau entre les VM</div>
+                <div class="preuve-instruction"><code>ping 192.168.1.125</code> depuis la VM code vers la VM BDD, 0 % de perte.</div>
+                <img src="ping.png" alt="Preuve E" class="preuve-image" style="width:100%; max-height:450px; object-fit:contain; border-radius:8px; border:1px solid #cbd5e1; margin-top:10px;">
+            </div>
+            <div class="preuve-box">
+                <div class="preuve-header">Preuve F — Tables de la base vues depuis l'autre VM</div>
+                <div class="preuve-instruction">Accès à la base de la VM BDD avec les 3 tables.</div>
+                <img src="bdd_tables.png" alt="Preuve F" class="preuve-image" style="width:100%; max-height:450px; object-fit:contain; border-radius:8px; border:1px solid #cbd5e1; margin-top:10px;">
+            </div>
+            <div class="preuve-box">
+                <div class="preuve-header">Preuve G — Un passage de VP enregistré</div>
+                <div class="preuve-instruction">Après un scénario lancé depuis l'IHM, <code>passage_vp</code> contient le passage de <code>vp_1</code> (durée 14,4 s, régulation active).</div>
+                <img src="passage_vp.png" alt="Preuve G" class="preuve-image" style="width:100%; max-height:450px; object-fit:contain; border-radius:8px; border:1px solid #cbd5e1; margin-top:10px;">
+            </div>
+            <div class="preuve-box">
+                <div class="preuve-header">Preuve H — Onglet Statistiques</div>
+                <div class="preuve-instruction">Onglet pyqtgraph alimenté par l'historique MariaDB.</div>
+                <img src="statistiques.png" alt="Preuve H" class="preuve-image" style="width:100%; max-height:450px; object-fit:contain; border-radius:8px; border:1px solid #cbd5e1; margin-top:10px;">
+            </div>
+
+        </div>
+
+        <div class="card">
+            <div class="card-header">
+                <div class="card-icon">✅</div>
+                <h3>4. Tests et documentation</h3>
+                <span class="card-tag">Qualité</span>
+            </div>
+            <p>Les tests automatiques ont été écrits avec Claude Code (un test avant chaque correctif). Les tests manuels, on les a faits nous-mêmes, et ce sont eux qui ont trouvé les vrais défauts. La documentation technique (protocole, sécurité, UML) a été faite surtout par Lucas avec Claude Code, puis relue et corrigée. J'ai fait les relevés hebdomadaires et le README de déploiement avec lui.</p>
+            <div class="preuve-box">
+                <div class="preuve-header">Preuve I — Résultat des tests (19/11/2026)</div>
+                <div class="preuve-instruction"><code>pytest</code> sur la VM Debian : 833 tests réussis, 1 ignoré en 1 min 17 s.</div>
+                <img src="pytest.png" alt="Preuve I" class="preuve-image" style="width:100%; max-height:450px; object-fit:contain; border-radius:8px; border:1px solid #cbd5e1; margin-top:10px;">
+            </div>
+            <p><strong>Comptes rendus de séances (mes tâches) :</strong></p>
+            <ul>
+                <li><strong>22–23/09 :</strong> modèle Usager + 5 sous-classes, IHM PyQt6</li>
+                <li><strong>25/09 :</strong> serveur sessions, registre, heartbeat, STATE</li>
+                <li><strong>29/09 :</strong> rond-point et trajectoires véhicules/piétons</li>
+                <li><strong>02/10 :</strong> tests unitaires et locaux, UML et protocole (avec Lucas)</li>
+                <li><strong>13/10 :</strong> retouches IHM (bouton modifier, suivi des messages)</li>
+                <li><strong>14–16/10 :</strong> base MariaDB, onglet Statistiques, correctif VP et civil sur la même branche (avec Lucas)</li>
+                <li><strong>20–21/10 :</strong> finitions, puis création des 2 VM Debian et du réseau interne (avec Lucas)</li>
+            </ul>
+        </div>
+
+    
+</main>
+<footer>SAÉ 3.02 · Développer une application communicante · Groupe CherryPie (Ilkan GUNEY et Lucas CARRIAT)</footer>
+</body>
+</html>
